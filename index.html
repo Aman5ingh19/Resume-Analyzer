@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Three.js 3D Background -->
+<canvas id="bg-canvas"></canvas>
+
+<div class="container">
+    <h1>AI Resume Analyzer 🚀</h1>
+    
+    
+
+    <!-- Upload Resume -->
+    <div class="upload-wrapper">
+        <input type="file" id="pdfUpload" accept="application/pdf">
+        <div class="upload-status" id="uploadStatus"></div>
+    </div>
+
+    <!-- Job Description -->
+    <textarea id="jobDesc" placeholder="Paste Job Description here..."></textarea>
+
+    <button onclick="analyzeResume()">Analyze Resume</button>
+
+    <!-- Dashboard -->
+    <div id="result">
+
+        <h2>Analysis Dashboard</h2>
+
+        <div class="card">
+            <h3>ATS Score</h3>
+            <div class="progress">
+                <div id="scoreBar"></div>
+            </div>
+            <p id="scoreText"></p>
+        </div>
+
+        <div class="card">
+            <h3>Summary</h3>
+            <p id="summary"></p>
+        </div>
+
+        <div class="card">
+            <h3>Strengths</h3>
+            <ul id="strengths"></ul>
+        </div>
+
+        <div class="card">
+            <h3>Weaknesses</h3>
+            <ul id="weaknesses"></ul>
+        </div>
+
+        <div class="card">
+            <h3>Missing Keywords</h3>
+            <div id="keywords"></div>
+        </div>
+
+        <div class="card">
+            <h3>Section Feedback</h3>
+            <p id="education"></p>
+            <p id="skills"></p>
+            <p id="projects"></p>
+            <p id="experience"></p>
+        </div>
+
+        <div class="card">
+            <h3>Improved Resume Points</h3>
+            <ul id="improvements"></ul>
+        </div>
+
+        <div class="card">
+            <h3>Final Verdict</h3>
+            <p id="verdict"></p>
+        </div>
+
+    </div>
+</div>
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
+</script>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
